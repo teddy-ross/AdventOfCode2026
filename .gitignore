@@ -1,0 +1,6 @@
+# Compiled binaries
+day*/day*
+!day*/*.cpp
+
+# Puzzle inputs (Advent of Code asks that these not be shared)
+input.txt
