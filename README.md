@@ -24,3 +24,12 @@ Let n be the string length. Because the wheel always has 6 colors, the lookup ta
 - **Part 2:** The colors can be visited in any order, so go greedily: from the current color, take the farthest remaining color (lookup tables are sorted by descending distance) and decrement its count.
   - *Time:* O(n) — one counting pass, then n greedy steps that each scan at most 6 table entries.
   - *Space:* O(n) for the input string; O(1) extra (the count map has at most 6 keys).
+
+## Day 3
+The grid has n rows and m columns; `#` marks a tree. Count the squares whose four corners are all trees.
+- **Part 1:** Axis-aligned squares only. For each tree, scan right along its row for another tree at distance d, then check the two cells d rows below. Each square is counted once, from its top-left corner.
+  - *Time:* O(n·m·min(n, m)) — every cell may scan up to min(n, m) columns to its right.
+  - *Space:* O(n·m) for the grid; O(1) extra.
+- **Part 2:** Squares can be tilted. For each ordered pair of trees, treat them as one edge, rotate the edge vector 90° to get the other two corners, and check that both are trees. Each square is found from all 4 corners, so divide the total by 4.
+  - *Time:* O(t·n·m) where t is the number of trees — each tree scans the whole grid for a partner, so O((n·m)²) in the worst case.
+  - *Space:* O(n·m) for the grid; O(1) extra.
